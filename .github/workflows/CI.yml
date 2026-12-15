@@ -34,7 +34,7 @@ jobs:
         run: ./gradlew build jacocoMainServiceReport --build-cache --no-daemon --stacktrace
 
       - name: Upload JaCoCo report artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: jacoco-report-main
           path: build/reports/jacoco/main-service/
@@ -50,7 +50,7 @@ jobs:
 
     steps:
       - name: Download JaCoCo report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: jacoco-report-main
           path: build/reports/jacoco/main-service/
@@ -68,7 +68,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Comment PR with main service coverage
-        uses: madrapps/jacoco-report@v1.6.1
+        uses: madrapps/jacoco-report@db72e7e7c96f98d239967958b0a0a6ca7d3bb45f # v1.6.1
         with:
           paths: |
             build/reports/jacoco/main-service/jacocoTestReport.xml
